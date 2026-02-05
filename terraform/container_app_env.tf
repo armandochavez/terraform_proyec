@@ -1,24 +1,29 @@
+/*
+resource "azurerm_container_app_environment" "cae_01" {
+  name                = var.cae_01_name
+  location            = var.location
+  resource_group_name = azurerm_resource_group.rg_01.name
+  
+  tags = var.tags
+}
+*/
 
 data "azurerm_container_app_environment" "cae_01" {
-  name = "aca-env-chavez-dev"
-  resource_group_name = "rg-cicd-terraform-app-chavez"
+  name = "env-javier"
+  resource_group_name = "rg-javierhuaman"
 }
-
 resource "azurerm_container_app" "aca_01" {
   name                         = var.aca_01_name
+ // container_app_environment_id = azurerm_container_app_environment.cae_01.id
   container_app_environment_id = data.azurerm_container_app_environment.cae_01.id
   resource_group_name          = azurerm_resource_group.rg_01.name
   revision_mode                = "Single"
   #workload_profile_name        = "Consumption"
-  identity {
-    type         = "UserAssigned"
-    identity_ids = [azurerm_user_assigned_identity.identity_01.id]
-  }
   template {
     min_replicas = 1
     container {
       name   = "proyecto-achavez"
-      image  = "docker.io/armandochavezm/img-proyecto-achavez:tagname"
+      image  = "docker.io/armandochavezm/img-proyecto-achavez:v2"
       cpu    = 0.25
       memory = "0.5Gi"
     }
